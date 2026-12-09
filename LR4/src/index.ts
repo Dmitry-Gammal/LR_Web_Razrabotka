@@ -16,9 +16,7 @@ app.use((req, _res, next) => {
     next();
 });
 
-app.get("/", (_req, res) => {
-    res.send("Express сервер работает!");
-});
+app.use(express.static(path.resolve(__dirname, "../public")));
 
 app.use("/stocks", stocksRouter);
 

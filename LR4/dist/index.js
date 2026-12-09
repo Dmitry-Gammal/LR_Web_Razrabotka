@@ -49,9 +49,7 @@ app.use((req, _res, next) => {
     console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
     next();
 });
-app.get("/", (_req, res) => {
-    res.send("Express сервер работает!");
-});
+app.use(express_1.default.static(node_path_1.default.resolve(__dirname, "../public")));
 app.use("/stocks", stocks_1.default);
 app.use((req, res) => {
     res.status(404).json({ error: "Маршрут не найден" });

@@ -718,13 +718,15 @@ body {
 }
 
 .editor-card form,
+.editor-card .editor-form,
 .editor-card label {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.editor-card form {
+.editor-card form,
+.editor-card .editor-form {
   gap: 18px;
 }
 
@@ -743,20 +745,6 @@ body {
   background: white;
   font: 1rem Arial, Helvetica, sans-serif;
   resize: vertical;
-}
-
-.editor-status {
-  min-height: 24px;
-  margin: 0;
-  font-weight: bold;
-}
-
-.editor-status.error {
-  color: #ff5c5c;
-}
-
-.editor-status.success {
-  color: #70d070;
 }
 
 @media (max-width: 1000px) {
