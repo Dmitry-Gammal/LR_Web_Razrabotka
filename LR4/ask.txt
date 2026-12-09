@@ -1,0 +1,6 @@
+curl.exe "http://localhost:3000/stocks" - все карточки
+curl.exe "http://localhost:3000/stocks/1" - ID карточки
+curl.exe --get --data-urlencode "title=McLaren" "http://localhost:3000/stocks"
+Invoke-RestMethod -Uri "http://localhost:3000/stocks" -Method Post -ContentType "application/json; charset=utf-8" -Body '{"src":"https://example.com/image.jpg","title":"Новая карточка","text":"Описание"}' - добавить
+Invoke-RestMethod -Uri "http://localhost:3000/stocks/1" -Method Patch -ContentType "application/json; charset=utf-8" -Body '{"text":"Новое описание"}' - изменить
+curl.exe -X DELETE "http://localhost:3000/stocks/1" - удалить
