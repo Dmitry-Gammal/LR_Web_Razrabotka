@@ -704,17 +704,154 @@ body {
 
 .detail-card {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   overflow: hidden;
+  border: 1px solid #292929;
   background: #1a1a1a;
   color: white;
 }
 
-.detail-card img {
+.detail-card__image {
   width: 100%;
   height: 460px;
   object-fit: cover;
   filter: brightness(0.85);
+}
+
+.racing-car-viewer {
+  max-width: 1000px;
+  margin: 42px auto 0;
+  overflow: hidden;
+  border: 1px solid #333;
+  border-top: 3px solid #ff8000;
+  border-radius: 10px;
+  background: #171717;
+  color: #fff;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.28);
+}
+
+.racing-car-viewer__heading {
+  padding: 28px 24px 12px;
+  text-align: center;
+}
+
+.racing-car-viewer__eyebrow {
+  color: #ff8000;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.racing-car-viewer__heading h2 {
+  margin: 10px 0 8px;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: clamp(1.25rem, 3vw, 1.8rem);
+  text-transform: uppercase;
+}
+
+.racing-car-viewer__heading p {
+  margin: 0;
+  color: #aaa;
+  font-size: 0.95rem;
+}
+
+.racing-car-viewer__canvas {
+  position: relative;
+  height: 440px;
+  margin: 0 20px;
+  overflow: hidden;
+  border: 1px solid #30343a;
+  border-radius: 6px;
+  background: #181b20;
+  cursor: grab;
+}
+
+.racing-car-viewer__canvas:active {
+  cursor: grabbing;
+}
+
+.racing-car-viewer__canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.racing-car-viewer__status {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: rgba(26, 26, 26, 0.9);
+  color: white;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.racing-car-viewer__status[hidden] {
+  display: none;
+}
+
+.racing-car-viewer__status.is-error {
+  background: rgba(112, 22, 22, 0.92);
+}
+
+.racing-car-viewer__controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px 16px 10px;
+}
+
+.racing-car-viewer__controls button {
+  min-width: 76px;
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid #454545;
+  border-radius: 4px;
+  background: #252525;
+  color: #eee;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.racing-car-viewer__controls button[data-zoom] {
+  min-width: 42px;
+  border-color: #ff8000;
+  color: #ff8000;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.racing-car-viewer__controls button:hover:not(:disabled) {
+  border-color: #ff8000;
+  background: #ff8000;
+  color: #111;
+}
+
+.racing-car-viewer__controls button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.racing-car-viewer__controls button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.racing-car-viewer__credit {
+  margin: 0;
+  padding: 4px 16px 18px;
+  color: #888;
+  font-size: 0.8rem !important;
+  text-align: center;
 }
 
 .detail-card__body {
@@ -848,8 +985,21 @@ body {
     grid-template-columns: 1fr;
   }
 
-  .detail-card img {
-    height: 300px;
+  .detail-card__image,
+  .racing-car-viewer__canvas {
+    height: 320px;
+  }
+
+  .racing-car-viewer {
+    margin-top: 28px;
+  }
+
+  .racing-car-viewer__heading {
+    padding: 24px 16px 12px;
+  }
+
+  .racing-car-viewer__canvas {
+    margin: 0 12px;
   }
 
   .detail-card__body {
@@ -858,6 +1008,20 @@ body {
 
   .detail-card h1 {
     font-size: 1.7rem;
+  }
+
+  .detail-card__actions {
+    flex-wrap: wrap;
+  }
+
+  .racing-car-viewer__controls {
+    gap: 6px;
+    padding: 16px 10px 8px;
+  }
+
+  .racing-car-viewer__controls button {
+    min-width: 68px;
+    padding: 7px 9px;
   }
 
   .result {
